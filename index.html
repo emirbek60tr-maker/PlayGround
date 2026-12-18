@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Tofaş 3D Şehri</title>
+<link rel="icon" href="data:,"/>
+<link rel="stylesheet" href="style.css"/></head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+<div id="hud">
+  <div class="topbar">
+    <div class="brand"><span class="crest">TOFAŞ</span><div><b>ŞARKIŞLA</b><small>ŞEHİR TURU</small></div></div>
+    <div class="objective"><span>TUR HEDEFİ</span><b id="distance">0 / 5 km</b></div>
+  </div>
+  <div class="leftStats">
+    <div class="stat"><small>HIZ</small><div><b id="speed">0</b><em>km/h</em></div></div>
+    <div class="gear">VİTES <b id="gear">N</b></div>
+  </div>
+  <div id="tacho"><div class="ticks"></div><div class="needle" id="needle"></div><b id="rpm">0</b><small>d/dk</small></div>
+  <div id="damage"><span>ARAC DURUMU</span><div><i id="damageBar"></i></div></div>
+  <div id="message" class="hidden"></div>
+</div>
+
+<div id="start">
+  <div class="card">
+    <div class="cardTop"><span class="miniCrest">TOFAŞ</span><span>DOĞUŞTAN HIZ</span></div>
+    <h1>ŞARKIŞLA<br><i>ŞEHİR TURU</i></h1>
+    <p>Geceyi fethet • Trafikten kaç • 5 km yolu tamamla</p>
+    <button id="play"><span>YOLA ÇIK</span><b>›</b></button>
+    <div class="keys"><div><kbd>W</kbd><kbd>S</kbd><span>gaz / fren</span></div><div><kbd>A</kbd><kbd>D</kbd><span>yön</span></div></div>
+  </div>
+</div>
+
+<div id="pause" class="hidden"><div class="pauseCard"><h2>OYUN DURAKLATILDI</h2><button id="resume">DEVAM ET</button></div></div>
+
+<div id="mobile">
+  <div class="steer"><button id="left">‹</button><button id="right">›</button></div>
+  <div class="pedals"><button id="brake">FREN</button><button id="gas">GAZ</button></div>
+</div>
+<script src="main.js"></script>
+</body></html>
