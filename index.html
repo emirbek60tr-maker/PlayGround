@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>TOFAŞ Şahin Simülatör 4K</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="menu" class="overlay">
+    <div class="menu-card">
+      <div class="brand"><span>TOFAŞ</span><small>ŞAHİN ŞİMİLATÖR</small></div>
+      <h1>İstanbul <b>Gece Turu</b></h1>
+      <p>Boğaz'ın iki yakasını aş, trafikten kaç, en hızlı turunu yap.</p>
+      <button id="startBtn" class="primary">SÜRÜŞÜ BAŞLAT</button>
+      <div class="controls"><span><kbd>W</kbd><kbd>S</kbd> Gaz / Fren</span><span><kbd>A</kbd><kbd>D</kbd> Direksiyon</span><span><kbd>C</kbd> Kamera</span><span><kbd>Shift</kbd> Turbo</span></div>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="topbar">
+      <div class="position"><strong id="place">1</strong><small>/8</small></div>
+      <div class="race"><span>SÜRE</span><b id="time">00:00.000</b></div>
+      <div class="route"><span id="checkpoint">KONTROL 1/6</span><b id="distance">1.2 km</b></div>
+    </div>
+
+    <div class="minimap">
+      <canvas id="map" width="180" height="180"></canvas>
+      <div class="map-label">İSTANBUL</div>
+    </div>
+
+    <div class="dash">
+      <div class="speed-ring">
+        <div class="gear" id="gear">1</div>
+        <div class="speed"><b id="speed">0</b><small>KM/H</small></div>
+        <div class="rpm" id="rpm"></div>
+      </div>
+      <div class="bars">
+        <span>TURBO <i><em id="boostBar"></em></i></span>
+        <span>KORNA <b id="hornState">H</b></span>
+      </div>
+    </div>
+
+    <div class="camera-name" id="cameraName">ARKA KAMERA</div>
+    <div id="countdown" class="countdown"></div>
+  </div>
+
+  <div id="finish" class="overlay hidden">
+    <div class="menu-card finish-card">
+      <small>TUR TAMAMLANDI</small>
+      <h1 id="finishTime">00:00.000</h1>
+      <div class="finish-stats"><span><small>EN İYİ TUR</small><b id="bestTime">--:--</b></span><span><small>SKOR</small><b id="score">0</b></span></div>
+      <button id="restartBtn" class="primary">TEKRAR YARIŞ</button>
+    </div>
+  </div>
+
+  <div class="mobile-controls">
+    <div class="steer"><button data-key="a">‹</button><button data-key="d">›</button></div>
+    <div class="pedals"><button data-key="shift" class="turbo-touch">N₂O</button><button data-key="w" class="pedal">GAZ</button></div>
+  </div>
+<script src="game.js"></script>
+</body>
+</html>
